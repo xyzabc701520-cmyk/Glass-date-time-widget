@@ -1,5 +1,6 @@
 
 
+
 name: Build Android APK
 
 on:
@@ -19,9 +20,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK packages
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install Android packages
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
@@ -41,4 +46,4 @@ jobs:
         with:
           name: Glass-Date-Time-APK
           path: extracted/app/build/outputs/apk/debug/app-debug.apk
-
+          
